@@ -18,6 +18,7 @@ def check_line(line):
     assert line == line.strip() and "\n" not in line, "must be one line"
     assert 1 <= len(line) <= 200, "must fit the 1-200 character gate"
     assert "  " not in line, "no double spaces"
+    assert all(ch.isprintable() for ch in line), "no control characters"
     assert "hallucinated a cleaner main" in line, "keep the twist"
     assert line.endswith("force-pushed it on Friday."), "keep the punchline"
 
